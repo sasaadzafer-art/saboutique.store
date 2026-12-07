@@ -2,24 +2,19 @@
 
 Full-stack Next.js 14 + Prisma + Tailwind CSS e-commerce storefront and admin dashboard.
 
-## Deploying to Vercel (with PostgreSQL + Firebase Storage)
+## Deploying to Vercel (with PostgreSQL + Vercel Blob / Firebase Storage)
 
-1. **Create a PostgreSQL database** (for example via Vercel Marketplace: Neon, Supabase, or Prisma Postgres).
-2. **Set up Firebase Storage**:
-   - Create/open your project in [Firebase Console](https://console.firebase.google.com/) and enable **Storage**.
-   - Note your Storage bucket name (e.g. `your-project.firebasestorage.app` or `your-project.appspot.com`).
-   - Go to **Project Settings -> Service accounts -> Generate new private key** to download the JSON credentials.
+1. **Create a PostgreSQL database** in Vercel Project -> **Storage** (e.g. Prisma Postgres or Neon).
+2. **Create a Vercel Blob Store** in Vercel Project -> **Storage -> Blob** (Public access) so `BLOB_READ_WRITE_TOKEN` is auto-configured for admin image uploads (no billing card needed).
+   - *Optional alternative:* You can also use **Firebase Storage** by setting `FIREBASE_STORAGE_BUCKET` and `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` (or `FIREBASE_SERVICE_ACCOUNT_KEY`).
 3. **Import this GitHub repository** (`sasaadzafer-art/saboutique.store`) into Vercel.
 4. **Configure Environment Variables** in Vercel Project Settings -> Environment Variables:
-   - `DATABASE_URL`: Your PostgreSQL connection string (from step 1)
+   - `DATABASE_URL`: Auto-set by Vercel Postgres/Neon (or paste your PostgreSQL connection string)
+   - `BLOB_READ_WRITE_TOKEN`: Auto-set by Vercel Blob
    - `JWT_SECRET`: A strong random secret string for signing auth cookies
    - `NEXT_PUBLIC_APP_NAME`: Store name (e.g. `SA Boutique` or `CLRINA LUXE`)
    - `NEXT_PUBLIC_CURRENCY`: `PKR`
    - `NEXT_PUBLIC_CURRENCY_SYMBOL`: `Rs.`
-   - `FIREBASE_STORAGE_BUCKET`: Your Firebase Storage bucket name
-   - `FIREBASE_PROJECT_ID`: From your Firebase service account JSON (`project_id`)
-   - `FIREBASE_CLIENT_EMAIL`: From your Firebase service account JSON (`client_email`)
-   - `FIREBASE_PRIVATE_KEY`: From your Firebase service account JSON (`private_key`) — or use `FIREBASE_SERVICE_ACCOUNT_KEY` with the full JSON
 5. **Push the Prisma schema and seed data** against your PostgreSQL `DATABASE_URL` (run once locally with your production `DATABASE_URL` in `.env`):
    ```bash
    npx prisma db push
@@ -28,4 +23,4 @@ Full-stack Next.js 14 + Prisma + Tailwind CSS e-commerce storefront and admin da
    ```
 6. **Deploy** on Vercel (`npm run build` runs `prisma generate && next build`).
 
-> Existing catalog images are committed under `public/uploads/`. New images uploaded from `/admin` (Products, Categories, Banners) are stored in Firebase Storage when Firebase environment variables are set (and fall back to `public/uploads/` locally when running without Firebase credentials).
+> Existing catalog images are committed under `public/uploads/`. New images uploaded from `/admin` (Products, Categories, Banners) are stored in Vercel Blob (if `BLOB_READ_WRITE_TOKEN` is set), Firebase Storage (if Firebase env vars are set), or `public/uploads/` locally.

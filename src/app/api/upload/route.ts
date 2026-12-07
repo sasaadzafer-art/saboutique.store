@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import { put } from '@vercel/blob';
 import { requireAdmin } from '@/lib/auth';
 import { isFirebaseStorageConfigured, uploadToFirebaseStorage } from '@/lib/firebase-admin';
 
@@ -35,20 +36,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No files uploaded' }, { status: 400 });
     }
 
-    const useFirebase = isFirebaseStorageConfigured();
+    const useVercelBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+    const useFirebase = !useVercelBlob && isFirebaseStorageConfigured();
 
-    if (!useFirebase && process.env.VERCEL) {
+    if (!useVercelBlob && !useFirebase && process.env.VERCEL) {
       return NextResponse.json(
         {
           error:
-            'Firebase Storage is not configured on Vercel. Set FIREBASE_STORAGE_BUCKET and FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY (or FIREBASE_SERVICE_ACCOUNT_KEY) in Vercel Environment Variables.',
+            'Cloud storage is not configured on Vercel. Create a Vercel Blob store (BLOB_READ_WRITE_TOKEN) or configure Firebase Storage env vars in Vercel Project Settings.',
         },
         { status: 500 }
       );
     }
 
     let uploadDir = '';
-    if (!useFirebase) {
+    if (!useVercelBlob && !useFirebase) {
       uploadDir = path.join(process.cwd(), 'public', 'uploads');
       await mkdir(uploadDir, { recursive: true });
     }
@@ -78,7 +80,13 @@ export async function POST(req: Request) {
       const cleanFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
       const uniqueName = `${Date.now()}-${cleanFileName}`;
 
-      if (useFirebase) {
+      if (useVercelBlob) {
+        const blob = await put(`uploads/${uniqueName}`, buffer, {
+          access: 'public',
+          contentType: file.type || 'image/jpeg',
+        });
+        uploadedUrls.push(blob.url);
+      } else if (useFirebase) {
         const publicUrl = await uploadToFirebaseStorage(
           buffer,
           uniqueName,
@@ -98,7 +106,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      storage: useFirebase ? 'firebase' : 'local',
+      storage: useVercelBlob ? 'vercel-blob' : useFirebase ? 'firebase' : 'local',
       urls: uploadedUrls,
       url: uploadedUrls[0],
     });
