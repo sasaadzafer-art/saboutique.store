@@ -639,7 +639,7 @@ export default function AdminProductsPage() {
                           Click to select image from your device / PC
                         </span>
                         <span className="text-[10px] text-zinc-400 mt-0.5 block">
-                          PNG, JPG, WEBP (stored in public/uploads)
+                          PNG, JPG, WEBP up to 4MB (Firebase Storage)
                         </span>
                         <input
                           type="file"
