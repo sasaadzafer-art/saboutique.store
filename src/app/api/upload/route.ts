@@ -36,14 +36,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No files uploaded' }, { status: 400 });
     }
 
-    const useVercelBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+    const useVercelBlob = Boolean(
+      process.env.BLOB_READ_WRITE_TOKEN?.trim() ||
+        (process.env.BLOB_STORE_ID?.trim() &&
+          (process.env.VERCEL || process.env.VERCEL_OIDC_TOKEN?.trim()))
+    );
     const useFirebase = !useVercelBlob && isFirebaseStorageConfigured();
 
     if (!useVercelBlob && !useFirebase && process.env.VERCEL) {
       return NextResponse.json(
         {
           error:
-            'Cloud storage is not configured on Vercel. Create a Vercel Blob store (BLOB_READ_WRITE_TOKEN) or configure Firebase Storage env vars in Vercel Project Settings.',
+            'Cloud storage is not configured on Vercel. Connect a Vercel Blob store (BLOB_STORE_ID / BLOB_READ_WRITE_TOKEN) or configure Firebase Storage env vars in Vercel Project Settings.',
         },
         { status: 500 }
       );
