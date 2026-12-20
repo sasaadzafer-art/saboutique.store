@@ -43,7 +43,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     where.salePrice = { not: null };
     category = {
       name: 'Promotional Sale & Discounts',
-      description: 'Exclusive limited-time markdowns on select luxury pret, timepieces and fine cosmetics.',
+      description: 'Exclusive limited-time markdowns on winter suits, cosmetics, skincare and footwear.',
       image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1200&auto=format&fit=crop',
     };
   } else {

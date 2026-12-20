@@ -143,7 +143,7 @@ export default function Header() {
               <form onSubmit={handleSearchSubmit} className="w-full relative">
                 <input
                   type="text"
-                  placeholder="Search luxury couture, fragrances, watches, skincare..."
+                  placeholder="Search winter suits, cosmetics, skincare, footwear..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => setIsSearchFocused(true)}

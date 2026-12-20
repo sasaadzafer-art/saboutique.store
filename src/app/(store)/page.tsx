@@ -110,7 +110,7 @@ export default async function HomePage() {
             href="/shop"
             className="mt-2 sm:mt-0 text-xs font-semibold uppercase tracking-wider text-black hover:text-gold flex items-center space-x-1 group transition"
           >
-            <span>Explore All 13 Categories</span>
+            <span>Explore All {categories.length} Categories</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
           </Link>
         </div>
@@ -317,7 +317,7 @@ export default async function HomePage() {
                   Promotional Sale & Discounts
                 </h2>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Up to 30% off select pret, timepieces and fine cosmetics.
+                  Up to 30% off winter suits, cosmetics, skincare and footwear.
                 </p>
               </div>
 

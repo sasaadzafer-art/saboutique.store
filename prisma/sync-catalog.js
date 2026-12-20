@@ -117,7 +117,74 @@ async function main() {
       },
     });
 
-    console.log(`[sync-catalog] Done. Created ${created} new winter products (${existingSkus.size} already present).`);
+    // 5. Remove extra demo categories (no real products) & their legacy template demo SKUs
+    const LEGACY_EXTRA_DEMO_SKUS = [
+      'CLR-MB-001',
+      'CLR-MB-011',
+      'CLR-AC-008',
+      'CLR-BW-009',
+      'CLR-WT-010',
+    ];
+    await prisma.product.deleteMany({
+      where: { sku: { in: LEGACY_EXTRA_DEMO_SKUS } },
+    });
+
+    const EXTRA_CATEGORY_SLUGS = [
+      'mens-clothing',
+      'accessories',
+      'bags-wallets',
+      'watches',
+      'new-arrivals',
+      'best-sellers',
+      'sale-discounts',
+    ];
+    let removedCategories = 0;
+    for (const slug of EXTRA_CATEGORY_SLUGS) {
+      const cat = await prisma.category.findUnique({
+        where: { slug },
+        include: { _count: { select: { products: true } } },
+      });
+      if (!cat) continue;
+      if (cat._count.products === 0) {
+        await prisma.category.delete({ where: { id: cat.id } });
+        removedCategories++;
+      } else {
+        await prisma.category.update({ where: { id: cat.id }, data: { isActive: false } });
+      }
+    }
+
+    // 6. Remove empty demo subcategories (0 products) inside remaining categories
+    const emptySubs = await prisma.category.findMany({
+      where: {
+        parentId: { not: null },
+        subProducts: { none: {} },
+        products: { none: {} },
+      },
+      select: { id: true },
+    });
+    if (emptySubs.length > 0) {
+      await prisma.category.deleteMany({
+        where: { id: { in: emptySubs.map((s) => s.id) } },
+      });
+    }
+
+    // 7. Replace legacy Watches hero banner with Winter Collection 2026-27 banner
+    await prisma.banner.updateMany({
+      where: { linkUrl: '/category/watches' },
+      data: {
+        title: 'Winter Collection 2026-27',
+        subtitle:
+          'Brand Hussain Rehar, Batik, Cross Stitch & Aneela’s — Heavy Embroidered Airjet Dhanak & Wool Shawl 3-Piece Suits at Rs. 4,900.',
+        tag: '❄️ New Winter Drop',
+        imageUrl: '/uploads/products/winter/winter-01.jpg',
+        linkUrl: '/category/womens-clothing-unstitched-winter-suits',
+        buttonText: 'Shop Winter Collection',
+      },
+    });
+
+    console.log(
+      `[sync-catalog] Done. Created ${created} new winter products (${existingSkus.size} already present), removed ${removedCategories} extra categories & ${emptySubs.length} empty subcategories.`
+    );
   } catch (err) {
     console.warn('[sync-catalog] Non-fatal sync warning:', err.message || err);
   } finally {
