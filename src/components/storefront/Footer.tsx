@@ -9,11 +9,12 @@ import {
   Headphones,
   Mail,
   Phone,
-  MapPin,
+  MessageCircle,
   Instagram,
   Facebook,
   ExternalLink,
 } from 'lucide-react';
+import { BRAND_LOGO, WHATSAPP_DISPLAY, WHATSAPP_DIGITS } from '@/lib/constants';
 
 export default function Footer() {
   const [settings, setSettings] = useState<any>({});
@@ -34,6 +35,20 @@ export default function Footer() {
       })
       .catch(() => {});
   }, []);
+
+  const rawWhatsapp =
+    settings.whatsapp_number && !String(settings.whatsapp_number).includes('3001234567')
+      ? settings.whatsapp_number
+      : WHATSAPP_DISPLAY;
+  const whatsappDigits = String(rawWhatsapp).replace(/[^0-9]/g, '') || WHATSAPP_DIGITS;
+  const contactPhone =
+    settings.contact_phone && !String(settings.contact_phone).includes('3587')
+      ? settings.contact_phone
+      : WHATSAPP_DISPLAY;
+  const contactEmail =
+    settings.contact_email && !String(settings.contact_email).includes('clrina.com')
+      ? settings.contact_email
+      : 'info@saboutique.store';
 
   return (
     <footer className="bg-black text-white border-t border-zinc-800">
@@ -97,36 +112,61 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-block">
-              <span className="text-2xl font-serif font-bold tracking-[0.25em] text-white">
-                {settings.site_name || 'SA BOUTIQUE'}
-              </span>
-              <span className="block text-[10px] tracking-[0.4em] uppercase text-gold font-medium">
-                {settings.site_tagline || 'HAUTE COUTURE & LUXURY'}
-              </span>
+            <Link href="/" className="inline-flex items-center space-x-3 group">
+              <img
+                src={BRAND_LOGO}
+                alt="SA Boutique & Cosmetics"
+                className="w-14 h-14 rounded-xl object-cover border border-gold/60 shadow-md"
+              />
+              <div>
+                <span className="block text-2xl font-serif font-bold tracking-[0.22em] text-white">
+                  {settings.site_name || 'SA BOUTIQUE'}
+                </span>
+                <span className="block text-[10px] tracking-[0.35em] uppercase text-gold font-medium">
+                  BOUTIQUE &amp; COSMETICS
+                </span>
+              </div>
             </Link>
             <p className="text-xs text-zinc-400 leading-relaxed max-w-sm">
-              SA BOUTIQUE is Pakistan&apos;s premier multi-category luxury atelier, showcasing bespoke
-              tailoring, pure silks, rare Cambodian oud, fine Swiss timepieces, and botanical skincare.
+              SA Boutique &amp; Cosmetics brings you curated Pakistani winter collections, embroidered
+              Dhanak &amp; Khaddar 3-piece suits, luxury cosmetics, skincare, and footwear delivered
+              across Pakistan.
             </p>
 
-            <div className="pt-2 text-xs text-zinc-300 space-y-2">
-              <div className="flex items-center space-x-2">
+            <div className="pt-2 text-xs text-zinc-300 space-y-2.5">
+              <a
+                href={`https://wa.me/${whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center space-x-2 hover:text-emerald-400 transition"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                <span>WhatsApp: {rawWhatsapp}</span>
+              </a>
+              <a
+                href={`tel:${contactPhone.replace(/[^0-9+]/g, '')}`}
+                className="flex items-center space-x-2 hover:text-white transition"
+              >
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>{settings.contact_phone || '+92 (21) 3587-9100'}</span>
-              </div>
+                <span>{contactPhone}</span>
+              </a>
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>{settings.contact_email || 'concierge@clrina.com'}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>Flagship: Clifton, Karachi | Gulberg, Lahore | Beverly, Islamabad</span>
+                <span>{contactEmail}</span>
               </div>
             </div>
 
             {/* Social Icons */}
             <div className="flex items-center space-x-3 pt-3">
+              <a
+                href={`https://wa.me/${whatsappDigits}`}
+                target="_blank"
+                rel="noreferrer"
+                className="w-9 h-9 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition"
+                aria-label="WhatsApp"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
               <a
                 href={settings.social_instagram || 'https://instagram.com'}
                 target="_blank"
@@ -182,17 +222,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/account" className="hover:text-white transition">
-                  My Profile & Orders
+                  My Profile &amp; Orders
                 </Link>
               </li>
               <li>
-                <Link href="/stores" className="hover:text-white transition">
-                  Physical Store Locator
+                <Link href="/category/womens-clothing-unstitched-winter-suits" className="hover:text-white transition">
+                  Winter Collection
                 </Link>
               </li>
               <li>
                 <Link href="/cart" className="hover:text-white transition">
-                  Shopping Bag & Checkout
+                  Shopping Bag &amp; Checkout
                 </Link>
               </li>
               <li>
@@ -237,10 +277,10 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-zinc-900 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
-          <p>© {new Date().getFullYear()} SA BOUTIQUE. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} SA Boutique &amp; Cosmetics. All Rights Reserved.</p>
           <div className="flex space-x-6">
-            <span>Karachi • Lahore • Islamabad</span>
-            <span>Made with precision</span>
+            <span>Nationwide Cash on Delivery</span>
+            <span>WhatsApp: {rawWhatsapp}</span>
           </div>
         </div>
       </div>

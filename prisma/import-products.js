@@ -2,6 +2,7 @@ const { PrismaClient } = require('@prisma/client');
 const shoes = require('./data/shoes');
 const clothes = require('./data/clothes');
 const cosmetics = require('./data/cosmetics');
+const winter = require('./data/winter');
 
 const prisma = new PrismaClient();
 
@@ -113,8 +114,8 @@ async function upsertProduct(item, categoryMap) {
     isFeatured: Boolean(item.isFeatured),
     isBestSeller: Boolean(item.isBestSeller),
     isNewArrival: Boolean(item.isNewArrival),
-    seoTitle: `${item.name} | Clrina`,
-    seoDescription: item.description.slice(0, 155),
+    seoTitle: `${item.name} | SA Boutique`,
+    seoDescription: item.description.replace(/\s+/g, ' ').slice(0, 155),
     categoryId: category.id,
     subcategoryId: subcategory ? subcategory.id : null,
   };
@@ -165,7 +166,7 @@ async function upsertProduct(item, categoryMap) {
 
 async function main() {
   const categoryMap = await ensureCategories();
-  const allProducts = [...shoes, ...clothes, ...cosmetics];
+  const allProducts = [...shoes, ...clothes, ...cosmetics, ...winter];
 
   let created = 0;
   let updated = 0;

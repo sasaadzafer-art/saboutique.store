@@ -3,7 +3,7 @@ import Header from '@/components/storefront/Header';
 import Footer from '@/components/storefront/Footer';
 import CartDrawer from '@/components/storefront/CartDrawer';
 import WishlistDrawer from '@/components/storefront/WishlistDrawer';
-import StoreLocatorSection from '@/components/storefront/StoreLocatorSection';
+import WhatsAppButton from '@/components/storefront/WhatsAppButton';
 
 export default function StoreLayout({
   children,
@@ -14,8 +14,8 @@ export default function StoreLayout({
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
       <main className="flex-1">{children}</main>
-      <StoreLocatorSection />
       <Footer />
+      <WhatsAppButton />
       <CartDrawer />
       <WishlistDrawer />
     </div>

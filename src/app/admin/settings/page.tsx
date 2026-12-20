@@ -10,11 +10,11 @@ export default function AdminSettingsPage() {
 
   // Settings state
   const [siteName, setSiteName] = useState('SA BOUTIQUE');
-  const [siteTagline, setSiteTagline] = useState('HAUTE COUTURE & LUXURY');
+  const [siteTagline, setSiteTagline] = useState('BOUTIQUE & COSMETICS');
   const [announcementText, setAnnouncementText] = useState('COMPLIMENTARY EXPRESS NATIONWIDE DELIVERY ON ALL ORDERS OVER RS. 3,500');
-  const [contactPhone, setContactPhone] = useState('+92 (21) 3587-9100');
-  const [contactEmail, setContactEmail] = useState('concierge@saboutique.com');
-  const [whatsappNumber, setWhatsappNumber] = useState('+923001234567');
+  const [contactPhone, setContactPhone] = useState('+92 331 9578048');
+  const [contactEmail, setContactEmail] = useState('info@saboutique.store');
+  const [whatsappNumber, setWhatsappNumber] = useState('+92 331 9578048');
   const [freeShippingThreshold, setFreeShippingThreshold] = useState('3500');
   const [socialInstagram, setSocialInstagram] = useState('https://instagram.com');
   const [socialFacebook, setSocialFacebook] = useState('https://facebook.com');

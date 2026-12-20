@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Shield, Lock, Mail, Eye, EyeOff, ArrowRight, ArrowLeft, Key } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { BRAND_LOGO } from '@/lib/constants';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -47,14 +48,16 @@ export default function AdminLoginPage() {
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10">
-        <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-4 shadow-xl">
-          <Shield className="w-8 h-8 text-gold" />
-        </div>
+        <img
+          src={BRAND_LOGO}
+          alt="SA Boutique & Cosmetics"
+          className="w-20 h-20 rounded-2xl object-cover border-2 border-gold/60 mx-auto mb-4 shadow-xl"
+        />
         <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-white">
           SA BOUTIQUE
         </h1>
         <p className="mt-1 text-xs uppercase tracking-[0.3em] text-gold font-semibold">
-          Executive Staff Portal
+          Boutique &amp; Cosmetics — Staff Portal
         </p>
       </div>
 

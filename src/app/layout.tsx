@@ -5,8 +5,13 @@ import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
 
 export const metadata: Metadata = {
-  title: 'SA BOUTIQUE | Haute Couture & Luxury Multi-Category Store',
-  description: 'Shop luxury couture, artisanal fragrances, fine horology, skincare, and designer accessories at SA BOUTIQUE. Cash on Delivery nationwide in Pakistan.',
+  title: 'SA Boutique & Cosmetics | Winter Collection, Couture & Luxury Store',
+  description:
+    'Shop Winter Dhanak & Khaddar 3-Piece suits, luxury couture, cosmetics, skincare, and designer footwear at SA Boutique & Cosmetics. Cash on Delivery nationwide in Pakistan.',
+  icons: {
+    icon: '/images/logo.jpeg',
+    apple: '/images/logo.jpeg',
+  },
 };
 
 export default function RootLayout({

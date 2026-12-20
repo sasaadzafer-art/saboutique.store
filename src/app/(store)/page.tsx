@@ -9,12 +9,26 @@ import prisma from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 
 async function getHomepageData() {
-  const [categories, featuredProducts, bestSellers, newArrivals, saleProducts] = await Promise.all([
+  const [categories, winterProducts, featuredProducts, bestSellers, newArrivals, saleProducts] = await Promise.all([
     prisma.category.findMany({
       where: { parentId: null, isActive: true },
       orderBy: { order: 'asc' },
       include: {
         _count: { select: { products: true } },
+      },
+    }),
+    prisma.product.findMany({
+      where: {
+        status: 'ACTIVE',
+        subcategory: { slug: 'womens-clothing-unstitched-winter-suits' },
+      },
+      take: 8,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        images: { orderBy: { order: 'asc' } },
+        category: true,
+        variants: true,
+        reviews: { select: { rating: true } },
       },
     }),
     prisma.product.findMany({
@@ -65,6 +79,7 @@ async function getHomepageData() {
 
   return {
     categories,
+    winterProducts,
     featuredProducts,
     bestSellers,
     newArrivals,
@@ -73,7 +88,7 @@ async function getHomepageData() {
 }
 
 export default async function HomePage() {
-  const { categories, featuredProducts, bestSellers, newArrivals, saleProducts } = await getHomepageData();
+  const { categories, winterProducts, featuredProducts, bestSellers, newArrivals, saleProducts } = await getHomepageData();
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-12">
@@ -125,6 +140,35 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 2.5 Winter Collection Spotlight */}
+      {winterProducts.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold block mb-1">
+                ❄️ New Season Drop — Dhanak, Khaddar &amp; Wool Shawls
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 tracking-tight">
+                Winter Collection 2026-27
+              </h2>
+            </div>
+            <Link
+              href="/category/womens-clothing-unstitched-winter-suits"
+              className="mt-2 sm:mt-0 text-xs font-semibold uppercase tracking-wider text-black hover:text-gold flex items-center space-x-1 group transition"
+            >
+              <span>View All Winter Suits</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            {winterProducts.map((product) => (
+              <ProductCard key={product.id} product={product as any} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 3. Featured Products */}
       {featuredProducts.length > 0 && (

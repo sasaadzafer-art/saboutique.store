@@ -551,55 +551,7 @@ async function main() {
     });
   }
 
-  console.log('Seeding physical store locations...');
-  const stores = [
-    {
-      name: "Clrina Luxe Flagship Store - Clifton, Karachi",
-      address: "Plot G-20, Main Clifton Road, Block 4, Clifton, Karachi, Pakistan",
-      city: "Karachi",
-      latitude: 24.8197,
-      longitude: 67.0315,
-      mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14486.326315579998!2d67.0270428!3d24.8197171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33d980cf726ff%3A0x8e8749320e83ef73!2sClifton%2C%20Karachi!5e0!3m2!1sen!2s!4v1700000000000",
-      storeImage: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1000&auto=format&fit=crop",
-      openingHours: "Mon - Sat: 11:00 AM - 10:30 PM | Sun: 02:00 PM - 11:00 PM",
-      phone: "+92 21 3587 9100",
-      whatsapp: "+92 300 8291001",
-      order: 1,
-      isActive: true,
-    },
-    {
-      name: "Clrina Luxe Boutique - MM Alam Road, Lahore",
-      address: "Shop # 14-B, MM Alam Road, Gulberg III, Lahore, Pakistan",
-      city: "Lahore",
-      latitude: 31.5204,
-      longitude: 74.3497,
-      mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13606.315579998!2d74.3497!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919045a!2sMM%20Alam%20Rd%2C%20Gulberg%20III%2C%20Lahore!5e0!3m2!1sen!2s!4v1700000000001",
-      storeImage: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?q=80&w=1000&auto=format&fit=crop",
-      openingHours: "Mon - Sun: 12:00 PM - 11:00 PM",
-      phone: "+92 42 3578 8200",
-      whatsapp: "+92 301 8291002",
-      order: 2,
-      isActive: true,
-    },
-    {
-      name: "Clrina Luxe Pavilion - Beverly Centre, Islamabad",
-      address: "Ground Floor, Beverly Centre, Blue Area, Islamabad, Pakistan",
-      city: "Islamabad",
-      latitude: 33.7117,
-      longitude: 73.0722,
-      mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13278.315579998!2d73.0722!3d33.7117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfbf9!2sBeverly%20Centre%2C%20Blue%20Area%2C%20Islamabad!5e0!3m2!1sen!2s!4v1700000000002",
-      storeImage: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1000&auto=format&fit=crop",
-      openingHours: "Mon - Sat: 11:00 AM - 10:00 PM | Sun: 03:00 PM - 10:00 PM",
-      phone: "+92 51 2814 500",
-      whatsapp: "+92 302 8291003",
-      order: 3,
-      isActive: true,
-    },
-  ];
-
-  for (const s of stores) {
-    await prisma.storeLocation.create({ data: s });
-  }
+  console.log('Skipping physical store locations (online-only boutique)...');
 
   console.log('Seeding coupons...');
   const coupons = [
@@ -677,20 +629,21 @@ async function main() {
   console.log('Seeding website settings...');
   const settings = [
     { key: "site_name", value: "SA BOUTIQUE", group: "general" },
-    { key: "site_tagline", value: "Haute Couture & Luxury Living", group: "general" },
-    { key: "site_logo", value: "/images/logo.svg", group: "appearance" },
+    { key: "site_tagline", value: "Boutique & Cosmetics", group: "general" },
+    { key: "site_logo", value: "/images/logo.jpeg", group: "appearance" },
     { key: "announcement_bar", value: "✨ Complimentary Express Delivery across Pakistan on orders over Rs. 3,500 | Cash on Delivery (COD) Available", group: "general" },
     { key: "currency_code", value: "PKR", group: "general" },
     { key: "currency_symbol", value: "Rs.", group: "general" },
     { key: "shipping_flat_fee", value: "250", group: "shipping" },
     { key: "free_shipping_threshold", value: "3500", group: "shipping" },
     { key: "tax_percentage", value: "0", group: "tax" },
-    { key: "contact_email", value: "concierge@clrina.com", group: "general" },
-    { key: "contact_phone", value: "+92 (21) 3587-9100", group: "general" },
-    { key: "social_instagram", value: "https://instagram.com/clrinaluxe", group: "social" },
-    { key: "social_facebook", value: "https://facebook.com/clrinaluxe", group: "social" },
-    { key: "social_tiktok", value: "https://tiktok.com/@clrinaluxe", group: "social" },
-    { key: "social_youtube", value: "https://youtube.com/@clrinaluxe", group: "social" },
+    { key: "contact_email", value: "info@saboutique.store", group: "general" },
+    { key: "contact_phone", value: "+92 331 9578048", group: "general" },
+    { key: "whatsapp_number", value: "+92 331 9578048", group: "general" },
+    { key: "social_instagram", value: "https://instagram.com", group: "social" },
+    { key: "social_facebook", value: "https://facebook.com", group: "social" },
+    { key: "social_tiktok", value: "https://tiktok.com", group: "social" },
+    { key: "social_youtube", value: "https://youtube.com", group: "social" },
   ];
 
   for (const s of settings) {

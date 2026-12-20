@@ -1,13 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Phone, MapPin, Sparkles } from 'lucide-react';
+import { MessageCircle, Sparkles } from 'lucide-react';
 import Link from 'next/link';
+import { WHATSAPP_DISPLAY, WHATSAPP_DIGITS } from '@/lib/constants';
 
 export default function AnnouncementBar() {
   const [text, setText] = useState<string>(
     '✨ Complimentary Express Delivery across Pakistan on orders over Rs. 3,500 | Cash on Delivery (COD) Available'
   );
+  const [whatsappDisplay, setWhatsappDisplay] = useState<string>(WHATSAPP_DISPLAY);
+  const [whatsappDigits, setWhatsappDigits] = useState<string>(WHATSAPP_DIGITS);
 
   useEffect(() => {
     fetch('/api/website')
@@ -16,6 +19,14 @@ export default function AnnouncementBar() {
         if (data?.settings?.announcement_bar) {
           setText(data.settings.announcement_bar);
         }
+        const wa = data?.settings?.whatsapp_number;
+        if (wa && !wa.includes('3001234567') && !wa.includes('3587')) {
+          const digits = String(wa).replace(/[^0-9]/g, '');
+          if (digits.length >= 10) {
+            setWhatsappDisplay(wa);
+            setWhatsappDigits(digits);
+          }
+        }
       })
       .catch(() => {});
   }, []);
@@ -23,15 +34,16 @@ export default function AnnouncementBar() {
   return (
     <div className="bg-black text-white text-xs tracking-wider border-b border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between">
-        <div className="hidden md:flex items-center space-x-6 text-zinc-400">
-          <span className="flex items-center space-x-1 hover:text-white transition">
-            <Phone className="w-3.5 h-3.5 text-gold" />
-            <a href="tel:+922135879100">+92 (21) 3587-9100</a>
-          </span>
-          <Link href="/stores" className="flex items-center space-x-1 hover:text-white transition">
-            <MapPin className="w-3.5 h-3.5 text-gold" />
-            <span>Store Locator</span>
-          </Link>
+        <div className="hidden md:flex items-center space-x-4 text-zinc-300">
+          <a
+            href={`https://wa.me/${whatsappDigits}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center space-x-1.5 hover:text-emerald-400 transition font-medium"
+          >
+            <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+            <span>WhatsApp: {whatsappDisplay}</span>
+          </a>
         </div>
 
         <div className="mx-auto md:mx-0 text-center flex items-center justify-center space-x-2 font-medium">

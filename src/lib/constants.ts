@@ -38,3 +38,8 @@ export const ORDER_STATUSES = [
 export const PAYMENT_METHODS = [
   { id: 'COD', name: 'Cash on Delivery (COD)', desc: 'Pay with cash upon delivery to your doorstep.' },
 ];
+
+export const BRAND_LOGO = '/images/logo.jpeg';
+export const WHATSAPP_DISPLAY = '+92 331 9578048';
+export const WHATSAPP_DIGITS = '923319578048';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_DIGITS}`;

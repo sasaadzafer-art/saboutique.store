@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "postinstall": "prisma generate",
-    "build": "prisma generate && next build",
+    "build": "prisma generate && node prisma/sync-catalog.js && next build",
     "start": "next start",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
     "db:import": "node prisma/import-products.js",
+    "db:sync": "node prisma/sync-catalog.js",
     "db:studio": "prisma studio"
   },
   "dependencies": {

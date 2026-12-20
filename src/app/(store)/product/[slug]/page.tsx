@@ -14,8 +14,10 @@ import {
   ChevronRight,
   Share2,
   Sparkles,
+  MessageCircle,
 } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
+import { WHATSAPP_DIGITS, WHATSAPP_DISPLAY } from '@/lib/constants';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import ProductCard from '@/components/storefront/ProductCard';
@@ -394,6 +396,18 @@ export default function ProductDetailPage() {
                   Buy It Now (Direct COD Checkout)
                 </button>
               )}
+
+              <a
+                href={`https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(
+                  `Assalam-o-Alaikum SA Boutique! I want to order:\n\nProduct: ${product.name}\nPrice: ${formatPrice(currentPrice)}\nSKU: ${selectedVariant?.sku || product.sku}${selectedColor ? `\nColor: ${selectedColor}` : ''}${selectedSize ? `\nSize: ${selectedSize}` : ''}\nQuantity: ${quantity}`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-[0.15em] rounded-xl shadow flex items-center justify-center space-x-2 transition"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Order on WhatsApp ({WHATSAPP_DISPLAY})</span>
+              </a>
             </div>
 
             {/* Shipping & Payment Assurances */}
@@ -408,7 +422,7 @@ export default function ProductDetailPage() {
               </div>
               <div className="flex items-center space-x-2 text-zinc-800 font-medium">
                 <RotateCcw className="w-4 h-4 text-gold" />
-                <span>7-Day effortless exchange at any of our physical boutiques.</span>
+                <span>7-Day effortless exchange guaranteed — contact us on WhatsApp.</span>
               </div>
             </div>
           </div>
@@ -458,8 +472,8 @@ export default function ProductDetailPage() {
             <div className="space-y-4">
               <p className="whitespace-pre-line">{product.description}</p>
               <div className="p-4 bg-zinc-50 border-l-4 border-gold rounded text-xs text-zinc-600">
-                <strong>Clrina Luxe Assurance:</strong> Hand-crafted by master artisans adhering to the
-                highest international luxury standards.
+                <strong>SA Boutique Assurance:</strong> 100% guaranteed quality — carefully curated
+                fabrics and cosmetics with Cash on Delivery nationwide across Pakistan.
               </div>
             </div>
           )}
@@ -467,8 +481,8 @@ export default function ProductDetailPage() {
           {activeTab === 'specs' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200">
-                <span className="text-zinc-400 block mb-1">Brand Atelier:</span>
-                <strong className="text-zinc-900 text-sm">{product.brand || 'Clrina Luxe'}</strong>
+                <span className="text-zinc-400 block mb-1">Brand:</span>
+                <strong className="text-zinc-900 text-sm">{product.brand || 'SA Boutique'}</strong>
               </div>
               <div className="p-3 bg-zinc-50 rounded-lg border border-zinc-200">
                 <span className="text-zinc-400 block mb-1">Stock Keeping Unit (SKU):</span>

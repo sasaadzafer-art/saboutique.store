@@ -11,16 +11,17 @@ import {
   Menu,
   X,
   ChevronDown,
-  MapPin,
   Truck,
   ShieldCheck,
   LogOut,
   Sliders,
+  MessageCircle,
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { useAuth } from '@/context/AuthContext';
 import { formatPrice } from '@/lib/utils';
+import { BRAND_LOGO, WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/constants';
 import AnnouncementBar from './AnnouncementBar';
 
 export default function Header() {
@@ -120,13 +121,20 @@ export default function Header() {
 
             {/* Brand Logo */}
             <div className="flex-shrink-0 text-center lg:text-left">
-              <Link href="/" className="inline-block group">
-                <span className="block text-2xl sm:text-3xl font-serif tracking-[0.25em] uppercase font-bold text-black group-hover:text-zinc-700 transition">
-                  SA BOUTIQUE
-                </span>
-                <span className="block text-[10px] tracking-[0.4em] uppercase text-gold font-medium -mt-1">
-                  HAUTE COUTURE
-                </span>
+              <Link href="/" className="inline-flex items-center space-x-3 group">
+                <img
+                  src={BRAND_LOGO}
+                  alt="SA Boutique & Cosmetics Logo"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-gold/50 shadow-sm group-hover:scale-105 transition"
+                />
+                <div className="text-left">
+                  <span className="block text-xl sm:text-2xl font-serif tracking-[0.2em] uppercase font-bold text-black group-hover:text-zinc-700 transition leading-tight">
+                    SA BOUTIQUE
+                  </span>
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.32em] uppercase text-gold font-semibold">
+                    BOUTIQUE &amp; COSMETICS
+                  </span>
+                </div>
               </Link>
             </div>
 
@@ -409,7 +417,15 @@ export default function Header() {
               </li>
             ))}
 
-            {/* Quick Links for New Arrivals, Best Sellers, Sale */}
+            {/* Quick Links for Winter Collection, New Arrivals, Best Sellers, Sale */}
+            <li>
+              <Link
+                href="/category/womens-clothing-unstitched-winter-suits"
+                className="text-sky-700 font-bold hover:text-gold transition py-1"
+              >
+                Winter Collection
+              </Link>
+            </li>
             <li>
               <Link href="/category/new-arrivals" className="text-zinc-800 hover:text-gold transition py-1">
                 New In
@@ -423,12 +439,6 @@ export default function Header() {
             <li>
               <Link href="/category/sale-discounts" className="text-rose-600 font-bold hover:text-rose-700 transition py-1">
                 Sale %
-              </Link>
-            </li>
-            <li>
-              <Link href="/stores" className="flex items-center space-x-1 text-gold hover:text-gold-dark transition py-1">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>Boutiques</span>
               </Link>
             </li>
           </ul>
@@ -449,9 +459,20 @@ export default function Header() {
             <div>
               {/* Header */}
               <div className="p-4 border-b border-zinc-200 flex items-center justify-between">
-                <div>
-                  <span className="text-xl font-serif font-bold tracking-widest">CLRINA</span>
-                  <span className="block text-[9px] tracking-widest text-gold">HAUTE COUTURE</span>
+                <div className="flex items-center space-x-2.5">
+                  <img
+                    src={BRAND_LOGO}
+                    alt="SA Boutique & Cosmetics"
+                    className="w-10 h-10 rounded-lg object-cover border border-gold/50"
+                  />
+                  <div>
+                    <span className="block text-base font-serif font-bold tracking-widest leading-tight">
+                      SA BOUTIQUE
+                    </span>
+                    <span className="block text-[9px] tracking-widest text-gold uppercase">
+                      Boutique &amp; Cosmetics
+                    </span>
+                  </div>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -511,6 +532,13 @@ export default function Header() {
                   Curations
                 </div>
                 <Link
+                  href="/category/womens-clothing-unstitched-winter-suits"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block px-5 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50"
+                >
+                  ❄️ Winter Collection
+                </Link>
+                <Link
                   href="/category/new-arrivals"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block px-5 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
@@ -529,15 +557,18 @@ export default function Header() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block px-5 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50"
                 >
-                  🔥 Special Offers & Sale
+                  🔥 Special Offers &amp; Sale
                 </Link>
-                <Link
-                  href="/stores"
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-5 py-2 text-sm font-medium text-gold hover:bg-amber-50"
+                  className="flex items-center space-x-2 px-5 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
                 >
-                  📍 Physical Boutiques
-                </Link>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
                 <Link
                   href="/track-order"
                   onClick={() => setIsMobileMenuOpen(false)}

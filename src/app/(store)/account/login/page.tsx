@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, Lock, Mail, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { BRAND_LOGO } from '@/lib/constants';
 
 export default function CustomerLoginPage() {
   const router = useRouter();
@@ -43,12 +44,17 @@ export default function CustomerLoginPage() {
   return (
     <div className="min-h-screen bg-zinc-50/50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-block group mb-3">
-          <span className="block text-3xl font-serif tracking-[0.25em] uppercase font-bold text-black">
+        <Link href="/" className="inline-flex flex-col items-center group mb-3">
+          <img
+            src={BRAND_LOGO}
+            alt="SA Boutique & Cosmetics"
+            className="w-16 h-16 rounded-2xl object-cover border border-gold/60 shadow-md mb-2"
+          />
+          <span className="block text-2xl font-serif tracking-[0.25em] uppercase font-bold text-black">
             SA BOUTIQUE
           </span>
-          <span className="block text-[10px] tracking-[0.4em] uppercase text-gold font-medium">
-            HAUTE COUTURE
+          <span className="block text-[10px] tracking-[0.35em] uppercase text-gold font-medium">
+            BOUTIQUE &amp; COSMETICS
           </span>
         </Link>
         <h2 className="text-xl sm:text-2xl font-serif font-bold text-zinc-900 mt-2">
@@ -154,7 +160,7 @@ export default function CustomerLoginPage() {
                 className="inline-flex items-center space-x-1.5 text-xs text-zinc-500 hover:text-black transition"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-gold" />
-                <span>Clrina Staff & Management Portal →</span>
+                <span>SA Boutique Staff &amp; Management Portal →</span>
               </Link>
             </div>
           </div>

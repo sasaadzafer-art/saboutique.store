@@ -22,6 +22,7 @@ import {
   Bell,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { BRAND_LOGO } from '@/lib/constants';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -61,7 +62,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: 'Discount Coupons', href: '/admin/coupons', icon: Tag },
     { label: 'Customers', href: '/admin/customers', icon: Users },
     { label: 'Hero & Banners', href: '/admin/banners', icon: ImageIcon },
-    { label: 'Boutique Locations', href: '/admin/stores', icon: Store },
     { label: 'Store Settings', href: '/admin/settings', icon: Settings },
   ];
 
@@ -97,13 +97,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div>
           {/* Brand header */}
           <div className="p-6 border-b border-zinc-800/80">
-            <Link href="/admin" className="block">
-              <span className="block text-xl font-serif font-bold tracking-[0.2em] uppercase text-white">
-                SA BOUTIQUE
-              </span>
-              <span className="block text-[10px] tracking-[0.35em] uppercase text-gold font-semibold mt-0.5">
-                Executive Portal
-              </span>
+            <Link href="/admin" className="flex items-center space-x-3">
+              <img
+                src={BRAND_LOGO}
+                alt="SA Boutique & Cosmetics"
+                className="w-11 h-11 rounded-xl object-cover border border-gold/60 flex-shrink-0"
+              />
+              <div>
+                <span className="block text-lg font-serif font-bold tracking-[0.18em] uppercase text-white leading-tight">
+                  SA BOUTIQUE
+                </span>
+                <span className="block text-[9px] tracking-[0.3em] uppercase text-gold font-semibold mt-0.5">
+                  Executive Portal
+                </span>
+              </div>
             </Link>
           </div>
 
