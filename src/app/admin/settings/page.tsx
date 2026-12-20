@@ -16,8 +16,8 @@ export default function AdminSettingsPage() {
   const [contactEmail, setContactEmail] = useState('info@saboutique.store');
   const [whatsappNumber, setWhatsappNumber] = useState('+92 331 9578048');
   const [freeShippingThreshold, setFreeShippingThreshold] = useState('3500');
-  const [socialInstagram, setSocialInstagram] = useState('https://instagram.com');
-  const [socialFacebook, setSocialFacebook] = useState('https://facebook.com');
+  const [socialInstagram, setSocialInstagram] = useState('https://www.instagram.com/saboutique135/');
+  const [socialFacebook, setSocialFacebook] = useState('https://www.facebook.com/profile.php?id=61597661528139');
 
   // Admin Profile state
   const [adminName, setAdminName] = useState('');

@@ -43,3 +43,5 @@ export const BRAND_LOGO = '/images/logo.jpeg';
 export const WHATSAPP_DISPLAY = '+92 331 9578048';
 export const WHATSAPP_DIGITS = '923319578048';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_DIGITS}`;
+export const INSTAGRAM_URL = 'https://www.instagram.com/saboutique135/';
+export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597661528139';

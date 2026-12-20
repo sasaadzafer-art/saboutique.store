@@ -94,6 +94,18 @@ async function main() {
       { key: 'whatsapp_number', value: '+92 331 9578048', group: 'general', replaceIf: ['', '+923001234567', '+92 300 1234567'] },
       { key: 'contact_phone', value: '+92 331 9578048', group: 'general', replaceIf: ['', '+92 (21) 3587-9100', '+92 21 3587 9100'] },
       { key: 'contact_email', value: 'info@saboutique.store', group: 'general', replaceIf: ['', 'concierge@clrina.com'] },
+      {
+        key: 'social_instagram',
+        value: 'https://www.instagram.com/saboutique135/',
+        group: 'social',
+        replaceIf: ['', 'https://instagram.com', 'https://instagram.com/clrinaluxe'],
+      },
+      {
+        key: 'social_facebook',
+        value: 'https://www.facebook.com/profile.php?id=61597661528139',
+        group: 'social',
+        replaceIf: ['', 'https://facebook.com', 'https://facebook.com/clrinaluxe'],
+      },
     ];
 
     for (const sm of settingMigrations) {

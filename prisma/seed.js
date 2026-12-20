@@ -640,8 +640,8 @@ async function main() {
     { key: "contact_email", value: "info@saboutique.store", group: "general" },
     { key: "contact_phone", value: "+92 331 9578048", group: "general" },
     { key: "whatsapp_number", value: "+92 331 9578048", group: "general" },
-    { key: "social_instagram", value: "https://instagram.com", group: "social" },
-    { key: "social_facebook", value: "https://facebook.com", group: "social" },
+    { key: "social_instagram", value: "https://www.instagram.com/saboutique135/", group: "social" },
+    { key: "social_facebook", value: "https://www.facebook.com/profile.php?id=61597661528139", group: "social" },
     { key: "social_tiktok", value: "https://tiktok.com", group: "social" },
     { key: "social_youtube", value: "https://youtube.com", group: "social" },
   ];

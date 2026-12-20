@@ -14,7 +14,13 @@ import {
   Facebook,
   ExternalLink,
 } from 'lucide-react';
-import { BRAND_LOGO, WHATSAPP_DISPLAY, WHATSAPP_DIGITS } from '@/lib/constants';
+import {
+  BRAND_LOGO,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_DIGITS,
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
+} from '@/lib/constants';
 
 export default function Footer() {
   const [settings, setSettings] = useState<any>({});
@@ -49,6 +55,14 @@ export default function Footer() {
     settings.contact_email && !String(settings.contact_email).includes('clrina.com')
       ? settings.contact_email
       : 'info@saboutique.store';
+  const instagramUrl =
+    settings.social_instagram && !String(settings.social_instagram).includes('clrinaluxe')
+      ? settings.social_instagram
+      : INSTAGRAM_URL;
+  const facebookUrl =
+    settings.social_facebook && !String(settings.social_facebook).includes('clrinaluxe')
+      ? settings.social_facebook
+      : FACEBOOK_URL;
 
   return (
     <footer className="bg-black text-white border-t border-zinc-800">
@@ -168,7 +182,7 @@ export default function Footer() {
                 <MessageCircle className="w-4 h-4" />
               </a>
               <a
-                href={settings.social_instagram || 'https://instagram.com'}
+                href={instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-full bg-zinc-900 hover:bg-gold text-zinc-300 hover:text-black flex items-center justify-center transition"
@@ -177,7 +191,7 @@ export default function Footer() {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={settings.social_facebook || 'https://facebook.com'}
+                href={facebookUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-full bg-zinc-900 hover:bg-gold text-zinc-300 hover:text-black flex items-center justify-center transition"

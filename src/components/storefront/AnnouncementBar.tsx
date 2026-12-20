@@ -1,9 +1,14 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { MessageCircle, Sparkles } from 'lucide-react';
+import { MessageCircle, Sparkles, Instagram, Facebook } from 'lucide-react';
 import Link from 'next/link';
-import { WHATSAPP_DISPLAY, WHATSAPP_DIGITS } from '@/lib/constants';
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_DIGITS,
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
+} from '@/lib/constants';
 
 export default function AnnouncementBar() {
   const [text, setText] = useState<string>(
@@ -34,7 +39,7 @@ export default function AnnouncementBar() {
   return (
     <div className="bg-black text-white text-xs tracking-wider border-b border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between">
-        <div className="hidden md:flex items-center space-x-4 text-zinc-300">
+        <div className="hidden md:flex items-center space-x-3 text-zinc-300">
           <a
             href={`https://wa.me/${whatsappDigits}`}
             target="_blank"
@@ -43,6 +48,25 @@ export default function AnnouncementBar() {
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
             <span>WhatsApp: {whatsappDisplay}</span>
+          </a>
+          <span className="text-zinc-700">|</span>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            className="hover:text-gold transition"
+          >
+            <Instagram className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook"
+            className="hover:text-gold transition"
+          >
+            <Facebook className="w-3.5 h-3.5" />
           </a>
         </div>
 
